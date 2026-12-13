@@ -1,5 +1,11 @@
 # Releases
 
+## 1.9.2
+
+- Hebrew marks get default mark-to-mark anchors: a mark above gets a `top` (or `topLeft`, `topRight`) anchor one row above its pixels, and a mark below a `bottom` anchor one row below them, so that two points or accents of the same anchor on one letter stack instead of overlapping. Anchors that precomposed glyphs or `custom_anchors` give are kept. The dagesh (`center`) does not stack. See [Anchors](README.md#anchors).
+- Added the Cyrillic marks above to `MARKS` as `top` marks: titlo, palatalization, pneumata, pokrytie, vzmet, kavyka, payerok, the titlo halves (U+FE2E–FE2F) and the combining Cyrillic letters (U+2DE0–2DFF, U+A674–A67B, U+A69E–A69F). Before, they had no anchors and stayed where they were drawn.
+- The comma above (U+0313), reversed comma above (U+0314) and koronis (U+0343) now have the anchor priority of the grave and the tilde, so that an accented letter places the anchors of its letter before them. A Greek breathing is often drawn left of centre, to leave room for an accent beside it: in a font where `ἀ` draws its psili further left than `ά` draws its acute, the `top` anchor of `α` now comes from `ά`.
+
 ## 1.9.1
 
 - Added Hebrew: the points and accents (U+0591–05C7, U+FB1E) are now marks with anchors (`bottom`, `top`, `center` for dagesh, `topLeft` for holam and the sin dot, `topRight` for the shin dot), and fonts with Hebrew letters declare the `hebr` script.
